@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valutapåslag på kreditkort: räkna ut vad utlandsköp kostar extra</title>
+<meta name="description" content="Kalkylator för valutapåslag: se vad ett utlandsköp kostar i kronor med olika påslag och hur mycket du sparar med ett kort utan påslag.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="inner"><p class="brand">Kortguiden</p><p class="tag">Kreditkort i Sverige</p></div></header>
+<main class="inner">
+<h1>Valutapåslag: vad kostar utlandsköpen extra?</h1>
+<p class="dek">Ange beloppet, växelkursen och påslaget för två kort. Du ser skillnaden i kronor.</p>
+
+<form id="f" class="tool two" onsubmit="return false">
+<label>Belopp i utländsk valuta<input id="am" inputmode="decimal" value="1000"></label>
+<label>Växelkurs (kr per enhet)<input id="fx" inputmode="decimal" value="11"></label>
+<fieldset><legend>Kort A</legend><label>Valutapåslag (%)<input id="pa" inputmode="decimal" value="0"></label></fieldset>
+<fieldset><legend>Kort B</legend><label>Valutapåslag (%)<input id="pb" inputmode="decimal" value="2"></label></fieldset>
+<label class="wide">Antal liknande köp under resan<input id="cnt" inputmode="decimal" value="10"></label>
+<button type="button" id="go">Räkna ut</button>
+</form>
+<p class="hint">Kursen ovan är ett exempelvärde. Ange dagens kurs för den valuta du tänker handla i.</p>
+<div id="out" class="out" aria-live="polite"></div>
+
+<p>När du betalar med kort i en annan valuta än kortets egen kan utgivaren lägga på en extra avgift, ett valutapåslag. På <a href="https://kreditkortland.se/">KreditKortLand</a> jämförs utvalda svenska kort, och här kan du själv räkna ut vad påslaget betyder för din resa.</p>
+<h2>Vad är valutapåslag?</h2>
+<p>Valutapåslaget är en procentavgift ovanpå växelkursen vid köp i utländsk valuta. Enligt guiden om <a href="https://kreditkortland.se/kreditkort-utan-valutapaslag/">kort utan valutapåslag</a> ligger det ofta i storleksordningen 1 till 3 procent av beloppet, men det varierar mellan kort. Det finns också kort helt utan påslag, och de beskrivs som ett alternativ för den som reser eller handlar på utländska nätbutiker.</p>
+<h2>Så använder du kalkylatorn</h2>
+<ul><li>Skriv in ett belopp i utländsk valuta och dagens växelkurs.</li><li>Fyll i valutapåslaget för kort A och kort B.</li><li>Ange hur många liknande köp du räknar med under resan.</li><li>Läs av skillnaden per köp och för hela resan.</li></ul>
+<h2>Små påslag blir stora summor</h2>
+<p>Ett par procent verkar lite på ett enskilt köp, men över en hel semester med hotell, mat och aktiviteter växer summan. Ju mer du handlar utomlands, desto viktigare är det att känna till påslaget. Samtidigt är det bara en av flera kostnader.</p>
+<h2>Titta på helheten</h2>
+<p>Ett kort utan valutapåslag kan ändå ha årsavgift, ränta eller avgift för kontantuttag. Ta därför hänsyn till övriga villkor och reseförmåner som försäkring. Det går att läsa mer om det i guiden om <a href="https://kreditkortland.se/kreditkort-for-resor/">kreditkort för resor</a>. Kontantuttag i automat kan dessutom ha egna avgifter och ränta från första dagen, så kolla villkoren innan du tar ut pengar.</p>
+<h2>Ett exempel på resan</h2>
+<p>Låt oss säga att du under en vecka betalar hotell, restauranger och utflykter med kortet. Varje enskilt köp får påslaget, och kostnaden följer med in på fakturan, ofta utan att du märker det på plats. Gör en överslagsräkning av vad du tror att du handlar för, och lägg in det i kalkylatorn för att se vad olika påslag skulle betyda.</p>
+<p>Glöm inte att jämföra mot kontanter och andra betalsätt. Ibland är ett kort utan påslag det enklaste, men det beror på dina vanor och på vilka andra avgifter som gäller.</p>
+<h2>Vanliga frågor</h2>
+<h3>Vilken växelkurs gäller?</h3>
+<p>Det beror på kortnätverket och tidpunkten för köpet. Kalkylatorn använder den kurs du anger och är därför en uppskattning.</p>
+<h3>Betalar jag i kronor eller i lokal valuta?</h3>
+<p>Om terminalen erbjuder att dra i kronor kan en extra växlingsavgift tillkomma. Betala oftast i den lokala valutan och läs villkoren för ditt kort.</p>
+<p class="note">Exempelvärdena beskriver inga verkliga kort. Resultatet är en uppskattning och ingen rådgivning. Ett kreditkort kostar pengar om du inte betalar i tid.</p>
+</main>
+<footer class="inner">Kortguiden &middot; Allmän information om kreditkort i Sverige</footer>
+<script>
+
+function $(id){return document.getElementById(id)}
+function num(id){var v=parseFloat(String($(id).value).replace(/\s/g,'').replace(',','.'));return isNaN(v)?0:v}
+var nf=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0});
+var nf2=new Intl.NumberFormat('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function kr(x){return nf.format(Math.round(x))+' kr'}
+function kr2(x){return nf2.format(x)+' kr'}
+function pct(x){return nf2.format(x)+' %'}
+
+
+function run(){var am=num('am'),fx=num('fx'),pa=num('pa')/100,pb=num('pb')/100,n=Math.max(1,num('cnt'));
+ var base=am*fx;if(base<=0){$('out').innerHTML='<p>Fyll i belopp och växelkurs.</p>';return}
+ var ca=base*pa,cb=base*pb,d=Math.abs(cb-ca);
+ var h='<div class="cards"><div class="c"><span>Grundbelopp</span><b>'+kr2(base)+'</b><small>före påslag</small></div>'
+ +'<div class="c"><span>Kort A betalar</span><b>'+kr2(base+ca)+'</b><small>påslag '+kr2(ca)+'</small></div>'
+ +'<div class="c"><span>Kort B betalar</span><b>'+kr2(base+cb)+'</b><small>påslag '+kr2(cb)+'</small></div></div>'
+ +'<p>Skillnaden är '+kr2(d)+' per köp, och cirka '+kr(d*n)+' på '+nf.format(n)+' köp med liknande belopp. '+(cb>ca?'Kort A':'Kort B')+' blir billigast om inget annat skiljer.</p>';
+ $('out').innerHTML=h}
+$('go').onclick=run;['am','fx','pa','pb','cnt'].forEach(function(i){$(i).addEventListener('input',run)});run();
+
+</script>
+</body>
+</html>
